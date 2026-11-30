@@ -2,15 +2,15 @@
 
 Actividad 4, Mantenimiento de Software (Corporación Universitaria Iberoamericana).
 
-Sobre el proyecto base OptiCita (agenda en línea de la óptica ficticia Sinú Visión) el equipo definió cinco historias de usuario de mantenimiento. Cada historia se implementa en su propia rama (`hu-0X-...`), se sube con `git push` y se integra a `main` mediante un *pull request*.
+Sobre el proyecto base OptiCita (agenda en línea de la óptica ficticia Sinú Visión) se definieron cinco historias de usuario de mantenimiento. Cada historia se implementa en su propia rama (`hu-0X-...`), se sube con `git push` y se integra a `main` mediante un *pull request*. HU-04 y HU-05 quedan pendientes para una siguiente iteración.
 
-| ID | Historia | Tipo de mantenimiento | Responsable | Rama |
+| ID | Historia | Tipo de mantenimiento | Estado | Rama |
 |---|---|---|---|---|
-| HU-01 | Filtrar el historial por citas a las que no asistí | Perfectivo | Jaime Hoyos | `hu-01-filtro-no-asistio` |
-| HU-02 | Buscar una cita por paciente o código en la agenda semanal | Perfectivo | Jaime Hoyos | `hu-02-buscar-agenda` |
-| HU-03 | Exportar el precio de cada cita en el CSV del informe | Adaptativo | Jaime Hoyos | `hu-03-csv-precio` |
-| HU-04 | Ver preguntas frecuentes en la vitrina | Perfectivo | Naresh Carranza | `hu-04-preguntas-frecuentes` |
-| HU-05 | Conocer el servicio más solicitado en el informe | Perfectivo | Naresh Carranza | `hu-05-servicio-top` |
+| HU-01 | Filtrar el historial por citas a las que no asistí | Perfectivo | Implementada (PR #6) | `hu-01-filtro-no-asistio` |
+| HU-02 | Buscar una cita por paciente o código en la agenda semanal | Perfectivo | Implementada (PR #7) | `hu-02-buscar-agenda` |
+| HU-03 | Exportar el precio de cada cita en el CSV del informe | Adaptativo | Implementada (PR #8) | `hu-03-csv-precio` |
+| HU-04 | Ver preguntas frecuentes en la vitrina | Perfectivo | Pendiente | — |
+| HU-05 | Conocer el servicio más solicitado en el informe | Perfectivo | Pendiente | — |
 
 ---
 
