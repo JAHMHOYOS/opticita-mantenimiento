@@ -10,3 +10,8 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Actividad 4: capturas de pantalla locales y reportes de cobertura
+capturas/
+coverage/
+*.tmp
