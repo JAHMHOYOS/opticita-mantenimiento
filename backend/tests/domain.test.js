@@ -79,6 +79,13 @@ test('Informe: tasa de inasistencia y CSV seguro', () => {
   assert.match(toCsv([{ patientName: '=HYPERLINK("x")' }]), /'=HYPERLINK/);
 });
 
+test('HU-03: el CSV incluye la columna Precio después de Servicio', () => {
+  const [cabecera, fila] = toCsv([{ code: 'OPT-00001', serviceName: 'Examen visual', price: 45000 }]).replace(/^﻿/, '').split('\r\n');
+  const columnas = cabecera.split(';');
+  assert.equal(columnas.indexOf('Precio'), columnas.indexOf('Servicio') + 1);
+  assert.equal(fila.split(';')[columnas.indexOf('Precio')], '45000');
+});
+
 test('Hora de la óptica: formato de 12 horas y fechas', () => {
   assert.equal(to12h('15:00'), '3:00 p. m.');
   assert.equal(to12h('12:00'), '12:00 m.');

@@ -45,8 +45,9 @@ function buildReport(appointments, { from, to }) {
 
 /** CSV con separador ; (Excel en espanol lo abre en columnas) y BOM para las tildes */
 function toCsv(appointments) {
-  const cols = ['code', 'date', 'start', 'end', 'patientName', 'patientPhone', 'serviceName', 'professionalName', 'status', 'origin', 'reason'];
-  const head = ['Código', 'Fecha', 'Inicio', 'Fin', 'Paciente', 'Celular', 'Servicio', 'Profesional', 'Estado', 'Origen', 'Motivo'];
+  // HU-03: el precio va después del servicio, como entero sin formato para que Excel lo sume
+  const cols = ['code', 'date', 'start', 'end', 'patientName', 'patientPhone', 'serviceName', 'price', 'professionalName', 'status', 'origin', 'reason'];
+  const head = ['Código', 'Fecha', 'Inicio', 'Fin', 'Paciente', 'Celular', 'Servicio', 'Precio', 'Profesional', 'Estado', 'Origen', 'Motivo'];
   const esc = (v) => {
     let s = String(v ?? '');
     if (/^[=+\-@]/.test(s)) s = `'${s}`; // evita que Excel lo interprete como fórmula
