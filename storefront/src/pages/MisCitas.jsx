@@ -9,7 +9,12 @@ import Horas from '../components/Horas';
 import { ESTADOS, fechaMedia, fechaLista, fechaCorta, mesCorto, diaSemana, primerNombre, sumarDias, hoyISO, hora12, mayus } from '../lib/formato';
 import { useClinica, enlaceWhatsApp } from '../lib/clinica';
 
-const FILTROS = { todas: 'Todas', atendida: 'Atendidas', cancelada: 'Canceladas' };
+const FILTROS = { todas: 'Todas', atendida: 'Atendidas', no_asistio: 'No asistió', cancelada: 'Canceladas' };
+
+/** HU-01: cuántas citas del historial caen en cada pestaña */
+const contarPorFiltro = (lista) => Object.fromEntries(
+  Object.keys(FILTROS).map((k) => [k, k === 'todas' ? lista.length : lista.filter((c) => c.status === k).length]),
+);
 
 /** Hasta cuando se puede cambiar: 2 horas antes del inicio */
 function limiteCambio(cita) {
@@ -125,6 +130,7 @@ export default function MisCitas() {
   useEffect(cargar, [cargar]);
 
   const historial = (datos?.history || []).filter((c) => filtro === 'todas' || c.status === filtro);
+  const conteo = contarPorFiltro(datos?.history || []);
   const proxima = datos?.upcoming[0];
 
   return (
@@ -180,7 +186,7 @@ export default function MisCitas() {
               <div className="tarjeta-titulo">
                 <h2 className="h4">Historial</h2>
                 <div className="pestanas" style={{ margin: 0, border: 0 }} role="tablist">
-                  {Object.entries(FILTROS).map(([k, t]) => <button key={k} role="tab" aria-selected={filtro === k} className={`btn-enlace${filtro === k ? ' activo' : ''}`} onClick={() => setFiltro(k)}>{t}</button>)}
+                  {Object.entries(FILTROS).map(([k, t]) => <button key={k} role="tab" aria-selected={filtro === k} className={`btn-enlace${filtro === k ? ' activo' : ''}`} onClick={() => setFiltro(k)}>{t} ({conteo[k]})</button>)}
                 </div>
               </div>
               {!historial.length && <p className="vacio-estado">Aún no hay citas en esta lista.</p>}
