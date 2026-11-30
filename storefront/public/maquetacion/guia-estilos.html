@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de estilos (UI Kit) | OptiCita</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="logo" href="index.html"><span class="marca"><i data-ico="ojo"></i></span><span>OptiCita<small>Guía de estilos v2.0</small></span></a>
+      <nav aria-label="Secciones de la guía"><ul class="menu"><li><a href="#color">Color</a></li><li><a href="#tipo">Tipografía</a></li><li><a href="#botones">Botones</a></li><li><a href="#formularios">Formularios</a></li><li><a href="#componentes">Componentes</a></li></ul></nav>
+    </div>
+  </header>
+  <main class="contenedor kit">
+    <section id="color">
+      <h2>1. Color</h2>
+      <p class="desc">Primario verde azulado (salud y confianza), acento ámbar solo para promociones y colores semánticos para los estados de la cita. Todas las combinaciones de texto cumplen el contraste AA de WCAG.</p>
+      <div class="paleta" id="paleta"></div>
+    </section>
+
+    <section id="tipo">
+      <h2>2. Tipografía</h2>
+      <p class="desc">Poppins para títulos (carácter amable y legible) e Inter para textos e interfaz. Tamaño base de 16 px, ampliable a 18 px con el botón “Aa”.</p>
+      <div class="escala">
+        <div><span class="token">H1 · Poppins Bold 40/48</span><span class="h1">Agenda tu examen visual</span></div>
+        <div><span class="token">H2 · Poppins SemiBold 32/40</span><span class="h2">Nuestros profesionales</span></div>
+        <div><span class="token">H3 · Poppins SemiBold 24/32</span><span class="h3">Examen visual completo</span></div>
+        <div><span class="token">H4 · Poppins SemiBold 20/28</span><span class="h4">Agenda de hoy</span></div>
+        <div><span class="token">Texto grande · Inter 18/28</span><span class="texto-lg">Elige el servicio, el profesional y un horario libre.</span></div>
+        <div><span class="token">Texto · Inter Regular 16/24</span><span>Te confirmamos al instante y te recordamos la cita un día antes.</span></div>
+        <div><span class="token">Texto pequeño · Inter 14/20</span><span class="texto-sm">Optómetra · Lunes a viernes, 8:00 a. m. a 12:00 m.</span></div>
+        <div><span class="token">Leyenda · Inter 12/16</span><span class="leyenda">Valor de referencia. El precio final se confirma en la consulta.</span></div>
+        <div><span class="token">Sobretítulo · Inter SemiBold 13</span><span class="sobretitulo">Óptica y optometría en Montería</span></div>
+      </div>
+    </section>
+
+    <section id="botones">
+      <h2>3. Botones</h2>
+      <p class="desc">Altura mínima de 44 px (área táctil). Un solo botón primario por vista; la acción destructiva usa el estilo de peligro.</p>
+      <div class="grupo-comp"><span class="etiqueta">Variantes · tamaño mediano (44 px)</span>
+        <div class="vitrina-comp"><button class="btn btn-primario">Primario</button><button class="btn btn-secundario">Secundario</button><button class="btn btn-terciario">Terciario</button><button class="btn btn-peligro">Peligro</button><button class="btn btn-exito"><i data-ico="check"></i>Éxito</button><button class="btn btn-acento">Promoción</button><button class="btn" disabled>Deshabilitado</button></div></div>
+      <div class="grupo-comp"><span class="etiqueta">Tamaños y con icono</span>
+        <div class="vitrina-comp"><button class="btn btn-primario btn-lg">Grande 52 px<i data-ico="flecha_der"></i></button><button class="btn btn-primario"><i data-ico="calendario"></i>Mediano 44 px</button><button class="btn btn-primario btn-sm">Pequeño 36 px</button><button class="btn btn-secundario btn-sm"><i data-ico="whatsapp"></i>WhatsApp</button><button class="btn-icono" aria-label="Más"><i data-ico="puntos"></i></button></div></div>
+      <div class="grupo-comp"><span class="etiqueta">Estados del botón primario</span>
+        <div class="vitrina-comp"><button class="btn btn-primario">Normal</button><button class="btn btn-primario" style="background:var(--primario-oscuro)">Hover</button><button class="btn btn-primario" style="box-shadow:var(--foco)">Foco (teclado)</button><button class="btn" disabled>Deshabilitado</button></div></div>
+    </section>
+
+    <section id="formularios">
+      <h2>4. Formularios</h2>
+      <p class="desc">Etiqueta siempre visible arriba del campo, ayuda debajo y mensajes de error con icono y texto (no solo color).</p>
+      <div class="rejilla-4" style="align-items:start">
+        <div class="campo"><label>Normal</label><input class="entrada" placeholder="nombre@correo.com"><span class="ayuda">Texto de ayuda</span></div>
+        <div class="campo"><label>Foco</label><input class="entrada foco" value="andrea.gomez@"></div>
+        <div class="campo con-error"><label>Error</label><input class="entrada" value="andrea.gomez@correo"><span class="msj-error"><i data-ico="alerta"></i>Escribe un correo válido</span></div>
+        <div class="campo"><label>Deshabilitado</label><input class="entrada" disabled value="No editable"></div>
+        <div class="campo"><label>Lista desplegable</label><select class="entrada"><option>Laura Méndez</option></select></div>
+        <div class="campo"><label>Área de texto</label><textarea class="entrada" style="min-height:44px">Motivo de la consulta…</textarea></div>
+        <div class="campo"><span class="etiqueta">Casilla e interruptor</span><label class="check"><input type="checkbox" checked>Acepto el tratamiento de datos</label><label class="check" style="align-items:center"><span class="interruptor activo"></span>Visible en la vitrina</label></div>
+        <div class="campo"><span class="etiqueta">Selector segmentado</span><div class="segmentado"><button>15</button><button class="elegido">30</button><button>45</button><button>60</button></div></div>
+      </div>
+    </section>
+
+    <section id="componentes">
+      <h2>5. Componentes</h2>
+      <p class="desc">Componentes reutilizables del prototipo. En Figma cada uno es un componente con variantes; en el código, una clase CSS.</p>
+      <div class="grupo-comp"><span class="etiqueta">Estados de la cita (chips)</span>
+        <div class="vitrina-comp"><span class="chip chip-confirmada">Confirmada</span><span class="chip chip-pendiente">Por confirmar</span><span class="chip chip-atendida">Atendida</span><span class="chip chip-noasistio">No asistió</span><span class="chip chip-cancelada">Cancelada</span><span class="chip chip-promo">Promoción</span><span class="chip chip-neutro">30 min</span></div></div>
+      <div class="grupo-comp"><span class="etiqueta">Alertas</span>
+        <div class="rejilla-4"><div class="alerta alerta-info"><i data-ico="info"></i>Información</div><div class="alerta alerta-exito"><i data-ico="circulo_check"></i>Cita confirmada</div><div class="alerta alerta-alerta"><i data-ico="alerta"></i>Festivo bloqueado</div><div class="alerta alerta-error"><i data-ico="circulo_x"></i>Horario ocupado</div></div></div>
+      <div class="grupo-comp"><span class="etiqueta">Horas disponibles, días del calendario y pasos</span>
+        <div class="vitrina-comp" style="align-items:flex-start;gap:32px">
+          <div class="horas" style="width:340px;grid-template-columns:repeat(3,1fr)"><button class="hora">8:00 a. m.</button><button class="hora elegida">9:00 a. m.</button><button class="hora">10:30 a. m.</button></div>
+          <div class="calendario" style="width:250px;padding:8px"><div class="dias"><button>9</button><button class="elegido">10</button><button>11</button><button class="sin-cupo">13</button></div></div>
+          <ol class="pasos" style="width:420px;margin:0"><li class="hecho">Servicio</li><li class="actual">Horario</li><li>Motivo</li><li>Confirmar</li></ol>
+        </div></div>
+      <div class="grupo-comp"><span class="etiqueta">Tarjetas</span>
+        <div class="rejilla-3">
+          <article class="tarjeta kpi"><span class="icono i-teal"><i data-ico="calendario"></i></span><div><div class="valor">14</div><div class="nombre">Citas hoy (KPI)</div></div></article>
+          <article class="tarjeta profesional"><span class="avatar">LM</span><div><h4>Laura Méndez</h4><p class="sec texto-sm">Profesional</p></div></article>
+          <article class="tarjeta" style="display:flex;gap:16px;align-items:center"><div class="fecha-grande" style="width:72px"><span>Nov</span><b>10</b></div><div><span class="chip chip-confirmada">Confirmada</span><p style="margin-top:6px"><b>Examen visual</b> · 9:00 a. m.</p></div></article>
+        </div></div>
+      <div class="grupo-comp"><span class="etiqueta">Espaciado (base 4 px) y radios</span>
+        <div class="espacios"><div><i style="width:4px;height:4px"></i>4</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:12px;height:12px"></i>12</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:32px;height:32px"></i>32</div><div><i style="width:48px;height:48px"></i>48</div><div><i style="width:64px;height:64px"></i>64</div>
+          <div style="margin-left:48px"><i style="width:56px;height:56px;border-radius:6px"></i>6 px</div><div><i style="width:56px;height:56px;border-radius:10px"></i>10 px</div><div><i style="width:56px;height:56px;border-radius:16px"></i>16 px</div><div><i style="width:56px;height:56px;border-radius:999px"></i>Píldora</div></div></div>
+      <div class="grupo-comp"><span class="etiqueta">Iconografía (trazo de 2 px, 24 × 24)</span>
+        <div class="iconos" id="iconos"></div></div>
+    </section>
+  </main>
+  <script>
+    const colores = [
+      ['Primario', '#0F766E', 'Botones, enlaces, selección', '#fff'], ['Primario oscuro', '#115E59', 'Hover, texto sobre claro', '#fff'],
+      ['Primario claro', '#CCFBF1', 'Bordes y realces', '#115E59'], ['Fondo primario', '#F0FDFA', 'Días con cupo, iconos', '#115E59'],
+      ['Acento', '#F59E0B', 'Solo promociones', '#451A03'], ['Barra lateral', '#0B3B37', 'Panel y pie de página', '#CCFBF1'],
+      ['Texto', '#1F2937', 'Títulos y cuerpo', '#fff'], ['Texto secundario', '#4B5563', 'Ayudas y metadatos', '#fff'],
+      ['Borde', '#D1D5DB', 'Campos y separadores', '#1F2937'], ['Fondo', '#F8FAFC', 'Fondo de página', '#1F2937'],
+      ['Éxito · Atendida', '#15803D', 'Estado atendida', '#fff'], ['Información · Confirmada', '#1D4ED8', 'Estado confirmada', '#fff'],
+      ['Alerta · Por confirmar', '#B45309', 'Avisos y bloqueos', '#fff'], ['Error · No asistió', '#B91C1C', 'Errores, cancelar', '#fff'],
+    ];
+    const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16) / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+    const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return ((x + .05) / (y + .05)).toFixed(1); };
+    document.getElementById('paleta').innerHTML = colores.map(([n, h, u, t]) =>
+      `<div class="muestra"><div class="color" style="background:${h};color:${t};padding:10px;font-weight:600;font-size:.8125rem">Aa ${ratio(h, t === '#fff' ? '#FFFFFF' : t)}:1</div><div class="datos"><b>${n}</b>${h}<br><span class="sec">${u}</span></div></div>`).join('');
+    document.getElementById('iconos').innerHTML = ['ojo', 'gafas', 'calendario', 'reloj', 'usuario', 'telefono', 'whatsapp', 'correo', 'campana', 'mapa', 'check', 'x', 'alerta', 'info', 'editar', 'buscar', 'grafico', 'etiqueta', 'bloqueo', 'descargar']
+      .map((n) => `<div><i data-ico="${n}"></i>${n}</div>`).join('');
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>

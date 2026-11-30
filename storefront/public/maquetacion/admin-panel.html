@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel principal | OptiCita</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="panel">
+  <aside class="barra-lateral" aria-label="Menú del panel">
+    <a class="logo" href="admin-panel.html"><span class="marca"><i data-ico="ojo"></i></span>OptiCita</a>
+    <span class="grupo">Operación</span>
+    <a href="admin-panel.html" class="activo" aria-current="page"><i data-ico="inicio"></i>Panel principal</a>
+    <a href="admin-agenda.html"><i data-ico="calendario"></i>Agenda</a>
+    <span class="grupo">Gestión</span>
+    <a href="admin-servicios.html"><i data-ico="etiqueta"></i>Servicios y promociones</a>
+    <a href="admin-profesionales.html"><i data-ico="usuarios"></i>Profesionales y horarios</a>
+    <a href="#"><i data-ico="gafas"></i>Monturas</a>
+    <span class="grupo">Análisis</span>
+    <a href="admin-informe.html"><i data-ico="grafico"></i>Informe de citas</a>
+    <a href="index.html" target="_blank"><i data-ico="ojo_ver"></i>Ver vitrina pública</a>
+    <div class="usuario"><span class="avatar avatar-sm a4">MV</span><div>Marta Villadiego<small>Administradora</small></div><a href="login.html" class="btn-icono" style="margin-left:auto;color:#CCFBF1" aria-label="Cerrar sesión"><i data-ico="salir"></i></a></div>
+  </aside>
+  <main class="principal">
+    <div class="barra-superior">
+      <div><p class="migas">Lunes 9 de noviembre de 2026</p><h1>Buenos días, Marta</h1></div>
+      <div class="acciones">
+        <button class="btn-icono" aria-label="Notificaciones"><i data-ico="campana"></i></button>
+        <button class="btn btn-primario" data-abrir="modal-nueva"><i data-ico="telefono"></i>Registrar cita telefónica</button>
+      </div>
+    </div>
+
+    <section class="kpis" aria-label="Indicadores del día">
+      <div class="tarjeta kpi"><span class="icono i-teal"><i data-ico="calendario"></i></span><div><div class="valor">14</div><div class="nombre">Citas hoy</div><div class="tendencia sec">3 por teléfono</div></div></div>
+      <div class="tarjeta kpi"><span class="icono i-verde"><i data-ico="circulo_check"></i></span><div><div class="valor">5</div><div class="nombre">Atendidas</div><div class="tendencia" style="color:var(--exito)">de 6 programadas a esta hora</div></div></div>
+      <div class="tarjeta kpi"><span class="icono i-rojo"><i data-ico="circulo_x"></i></span><div><div class="valor">8 %</div><div class="nombre">Inasistencia del mes</div><div class="tendencia" style="color:var(--exito)">▼ 12 puntos vs. septiembre</div></div></div>
+      <div class="tarjeta kpi"><span class="icono i-ambar"><i data-ico="reloj"></i></span><div><div class="valor">23</div><div class="nombre">Horas libres esta semana</div><div class="tendencia sec">Ver agenda</div></div></div>
+    </section>
+
+    <div class="dos-columnas">
+      <section class="tarjeta" style="padding:0;overflow:hidden">
+        <div class="tarjeta-titulo" style="padding:20px 24px 0">
+          <h2 class="h4">Agenda de hoy</h2>
+          <div class="filtros"><select class="entrada" aria-label="Profesional"><option>Todos los profesionales</option><option>Laura Méndez</option><option>Carlos Ruiz</option></select><a class="btn btn-secundario btn-sm" href="admin-agenda.html">Ver semana</a></div>
+        </div>
+        <table class="tabla">
+          <thead><tr><th>Hora</th><th>Paciente</th><th>Servicio / motivo</th><th>Estado</th><th style="text-align:right">Acciones</th></tr></thead>
+          <tbody>
+            <tr><td class="hora-celda">8:00 a. m.</td><td class="paciente"><b>Jorge Petro</b><small>300 555 1122</small></td><td class="servicio-celda">Examen visual<br><small class="sec">Control anual · L. Méndez</small></td><td><span class="chip chip-atendida">Atendida</span></td><td><div class="acciones-fila"><button class="btn btn-terciario btn-sm">Deshacer</button></div></td></tr>
+            <tr><td class="hora-celda">8:30 a. m.</td><td class="paciente"><b>Luz Mery Díaz</b><small>311 222 3344 · tel.</small></td><td class="servicio-celda">Control de fórmula<br><small class="sec">Visión borrosa · L. Méndez</small></td><td><span class="chip chip-noasistio">No asistió</span></td><td><div class="acciones-fila"><button class="btn btn-terciario btn-sm"><i data-ico="whatsapp"></i>Contactar</button></div></td></tr>
+            <tr><td class="hora-celda">9:00 a. m.</td><td class="paciente"><b>Samuel Hoyos</b><small>320 777 8899</small></td><td class="servicio-celda">Examen visual<br><small class="sec">Primera vez · L. Méndez</small></td><td><span class="chip chip-confirmada">Confirmada</span></td>
+              <td><div class="acciones-fila solo-v2 flex"><button class="btn btn-exito btn-sm"><i data-ico="check"></i>Asistió</button><button class="btn btn-peligro btn-sm"><i data-ico="x"></i>No asistió</button></div>
+                  <div class="acciones-fila solo-v1"><button class="btn-icono" aria-label="Más acciones"><i data-ico="puntos"></i></button></div></td></tr>
+            <tr><td class="hora-celda">9:30 a. m.</td><td class="paciente"><b>Mario Lugo</b><small>305 678 1234</small></td><td class="servicio-celda">Examen visual<br><small class="sec">Cansancio visual · L. Méndez</small></td><td><span class="chip chip-confirmada">Confirmada</span></td>
+              <td><div class="acciones-fila solo-v2 flex"><button class="btn btn-exito btn-sm"><i data-ico="check"></i>Asistió</button><button class="btn btn-peligro btn-sm"><i data-ico="x"></i>No asistió</button></div>
+                  <div class="acciones-fila solo-v1"><button class="btn-icono" aria-label="Más acciones"><i data-ico="puntos"></i></button></div></td></tr>
+            <tr><td class="hora-celda">10:00 a. m.</td><td class="paciente"><b>Rafael Ortega</b><small>314 999 0011 · tel.</small></td><td class="servicio-celda">Lentes de contacto<br><small class="sec">Adaptación · C. Ruiz</small></td><td><span class="chip chip-pendiente">Por confirmar</span></td>
+              <td><div class="acciones-fila"><button class="btn btn-secundario btn-sm"><i data-ico="whatsapp"></i>Confirmar</button></div></td></tr>
+            <tr><td class="hora-celda">11:00 a. m.</td><td class="paciente"><b>Camila Negrete</b><small>301 444 5566</small></td><td class="servicio-celda">Examen visual<br><small class="sec">Renovar fórmula · L. Méndez</small></td><td><span class="chip chip-cancelada">Cancelada</span></td><td><div class="acciones-fila"><span class="leyenda">Horario liberado</span></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div style="display:grid;gap:24px">
+        <section class="tarjeta">
+          <h2 class="h4" style="margin-bottom:8px">Próximos pacientes</h2>
+          <ul class="mini-lista">
+            <li><span class="avatar avatar-sm">SH</span><div>Samuel Hoyos<small>9:00 a. m. · Examen visual, primera vez</small></div></li>
+            <li><span class="avatar avatar-sm a2">ML</span><div>Mario Lugo<small>9:30 a. m. · “Me cuesta leer la pantalla”</small></div></li>
+            <li><span class="avatar avatar-sm a3">RO</span><div>Rafael Ortega<small>10:00 a. m. · Lentes de contacto</small></div></li>
+          </ul>
+        </section>
+        <section class="tarjeta">
+          <h2 class="h4" style="margin-bottom:8px">Avisos</h2>
+          <div class="alerta alerta-alerta texto-sm" style="margin-bottom:8px"><i data-ico="bloqueo"></i><span>Festivo el lunes 16 de noviembre: la agenda está bloqueada.</span></div>
+          <div class="alerta alerta-info texto-sm"><i data-ico="campana"></i><span>Se enviaron 11 recordatorios para mañana.</span></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="velo" id="modal-nueva" role="dialog" aria-modal="true" aria-labelledby="t-nueva">
+  <div class="modal">
+    <div class="modal-cab"><h2 class="h4" id="t-nueva">Registrar cita telefónica</h2><button class="btn-icono" data-cerrar aria-label="Cerrar"><i data-ico="x"></i></button></div>
+    <div class="modal-cuerpo">
+      <div class="campo"><label for="pac">Paciente</label><div class="buscador"><i data-ico="buscar"></i><input id="pac" class="entrada" value="Luis Alberto Berrío" style="min-width:0"></div><span class="ayuda">Busca por nombre o documento. Si no existe, se crea con nombre y celular.</span></div>
+      <div class="fila-campos">
+        <div class="campo"><label for="ser">Servicio</label><select id="ser" class="entrada"><option>Examen visual completo (30 min)</option></select></div>
+        <div class="campo"><label for="pro">Profesional</label><select id="pro" class="entrada"><option>Laura Méndez</option></select></div>
+      </div>
+      <div class="fila-campos">
+        <div class="campo"><label for="fec">Fecha</label><input id="fec" class="entrada" value="Mar 10/11/2026"></div>
+        <div class="campo"><label for="hor">Hora disponible</label><select id="hor" class="entrada"><option>10:00 a. m.</option><option>10:30 a. m.</option></select></div>
+      </div>
+      <div class="campo"><label for="mot">Motivo de la consulta</label><input id="mot" class="entrada" value="Presbicia, dificultad para leer de cerca"></div>
+      <div class="alerta alerta-info texto-sm"><i data-ico="info"></i><span>Solo se muestran horas libres. El horario quedará ocupado para los demás pacientes.</span></div>
+    </div>
+    <div class="modal-pie"><button class="btn btn-secundario" data-cerrar>Cancelar</button><button class="btn btn-primario" data-cerrar><i data-ico="check"></i>Guardar cita</button></div>
+  </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

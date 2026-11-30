@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar cita | OptiCita</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="logo" href="index.html"><span class="marca"><i data-ico="ojo"></i></span><span>Sinú Visión<small>con OptiCita</small></span></a>
+      <nav aria-label="Navegación del paciente"><ul class="menu"><li><a href="index.html">Vitrina</a></li><li><a class="activo" href="agendar.html">Agendar</a></li><li><a href="mis-citas.html">Mis citas</a></li></ul></nav>
+      <div class="acciones">
+        <button class="btn btn-terciario btn-aa solo-v2" title="Aumentar el tamaño del texto">Aa</button>
+        <a class="btn btn-terciario" href="mis-citas.html"><span class="avatar avatar-sm">AG</span><span class="nombre-usuario">Andrea</span></a>
+      </div>
+      <button class="btn-icono btn-menu-movil" aria-label="Abrir menú"><i data-ico="menu"></i></button>
+    </div>
+  </header>
+
+  <main class="contenedor" style="padding-top:32px">
+    <h1 class="h2">Agendar una cita</h1>
+    <ol class="pasos" aria-label="Pasos para agendar">
+      <li class="actual">Servicio</li><li>Profesional y horario</li><li>Motivo de la consulta</li><li>Confirmar</li>
+    </ol>
+
+    <div class="agendar">
+      <div>
+        <!-- Paso 1 -->
+        <section class="paso visible tarjeta" data-paso="1" aria-labelledby="p1">
+          <h2 class="h4" id="p1" style="margin-bottom:16px">¿Qué servicio necesitas?</h2>
+          <div class="grupo-opciones">
+            <div class="opcion elegida" tabindex="0"><span class="radio"></span><div><b>Examen visual completo</b><div class="texto-sm sec">Agudeza visual, refracción y salud ocular</div></div><div class="derecha"><b>$45.000</b><div class="texto-sm sec">30 min</div></div></div>
+            <div class="opcion" tabindex="0"><span class="radio"></span><div><b>Adaptación de lentes de contacto</b><div class="texto-sm sec">Prueba y entrenamiento de uso</div></div><div class="derecha"><b>$80.000</b><div class="texto-sm sec">45 min</div></div></div>
+            <div class="opcion" tabindex="0"><span class="radio"></span><div><b>Optometría infantil</b><div class="texto-sm sec">Para niños desde los 4 años</div></div><div class="derecha"><b>$40.000</b><div class="texto-sm sec">30 min</div></div></div>
+            <div class="opcion" tabindex="0"><span class="radio"></span><div><b>Control de fórmula</b><div class="texto-sm sec">Revisión de lentes actuales</div></div><div class="derecha"><b>$25.000</b><div class="texto-sm sec">15 min</div></div></div>
+          </div>
+          <div class="navegacion-pasos"><a class="btn btn-terciario" href="index.html"><i data-ico="flecha_izq"></i>Volver</a><button class="btn btn-primario" data-ir-paso="2">Continuar<i data-ico="flecha_der"></i></button></div>
+        </section>
+
+        <!-- Paso 2 -->
+        <section class="paso tarjeta" data-paso="2" aria-labelledby="p2">
+          <h2 class="h4" id="p2" style="margin-bottom:16px">Elige profesional, fecha y hora</h2>
+          <label class="etiqueta" for="prof">Profesional</label>
+          <select id="prof" class="entrada" style="margin:6px 0 20px"><option>Laura Méndez · Optómetra</option><option>Cualquier profesional disponible</option><option>Carlos Ruiz · Optómetra</option></select>
+          <div class="rejilla-cal">
+            <div class="calendario">
+              <div class="cab"><button class="btn-icono" aria-label="Mes anterior"><i data-ico="chev_izq"></i></button>Noviembre 2026<button class="btn-icono" aria-label="Mes siguiente"><i data-ico="chev_der"></i></button></div>
+              <div class="dias" id="dias"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div>
+              <div class="leyenda-cal"><span><i style="background:var(--primario-fondo)"></i>Con horarios</span><span><i style="background:#E5E7EB"></i>Sin horarios / festivo</span></div>
+            </div>
+            <div>
+              <p class="etiqueta" style="margin-bottom:12px">Martes 10 de noviembre</p>
+              <div class="franja"><h4>Mañana</h4><div class="horas"><button class="hora">8:00 a. m.</button><button class="hora">8:30 a. m.</button><button class="hora elegida">9:00 a. m.</button><button class="hora">10:00 a. m.</button><button class="hora">10:30 a. m.</button><button class="hora">11:30 a. m.</button></div></div>
+              <div class="alerta alerta-info texto-sm solo-v2"><i data-ico="info"></i><span>Laura Méndez atiende solo en la mañana. Para la tarde, elige a Carlos Ruiz.</span></div>
+            </div>
+          </div>
+          <div class="navegacion-pasos"><button class="btn btn-terciario" data-ir-paso="1"><i data-ico="flecha_izq"></i>Atrás</button><button class="btn btn-primario" data-ir-paso="3">Continuar<i data-ico="flecha_der"></i></button></div>
+        </section>
+
+        <!-- Paso 3 -->
+        <section class="paso tarjeta" data-paso="3" aria-labelledby="p3">
+          <h2 class="h4" id="p3" style="margin-bottom:4px">Cuéntanos el motivo de tu consulta</h2>
+          <p class="sec texto-sm" style="margin-bottom:20px">Así la optómetra prepara tu atención. Este campo es opcional.</p>
+          <div class="campo"><label for="motivo">Motivo de la consulta</label>
+            <select id="motivo" class="entrada"><option>Control anual / renovar fórmula</option><option>Visión borrosa de lejos</option><option>Dolor de cabeza o cansancio visual</option><option>Otro</option></select></div>
+          <div class="campo"><label for="nota">Detalles adicionales</label><textarea id="nota" class="entrada">Uso gafas hace 3 años. Últimamente me cuesta leer la pantalla al final del día.</textarea><span class="ayuda">Máximo 300 caracteres</span></div>
+          <p class="etiqueta" style="margin:8px 0 10px">¿Cómo quieres recibir el recordatorio?</p>
+          <label class="check" style="margin-bottom:8px"><input type="checkbox" checked>Correo electrónico (andrea.gomez@correo.com)</label>
+          <label class="check"><input type="checkbox" checked>Enlace de WhatsApp (300 123 4567)</label>
+          <div class="navegacion-pasos"><button class="btn btn-terciario" data-ir-paso="2"><i data-ico="flecha_izq"></i>Atrás</button><button class="btn btn-primario" data-ir-paso="4">Revisar y confirmar<i data-ico="flecha_der"></i></button></div>
+        </section>
+
+        <!-- Paso 4 -->
+        <section class="paso tarjeta" data-paso="4" aria-labelledby="p4">
+          <h2 class="h4" id="p4" style="margin-bottom:16px">Revisa los datos de tu cita</h2>
+          <div class="detalle-cita" style="margin-top:0">
+            <div><i data-ico="ojo"></i><p><small>Servicio</small><b>Examen visual completo</b></p></div>
+            <div><i data-ico="usuario"></i><p><small>Profesional</small><b>Laura Méndez</b></p></div>
+            <div><i data-ico="calendario"></i><p><small>Fecha</small><b>Martes 10 de noviembre de 2026</b></p></div>
+            <div><i data-ico="reloj"></i><p><small>Hora</small><b>9:00 a. m. (30 min)</b></p></div>
+            <div><i data-ico="mapa"></i><p><small>Lugar</small><b>Calle 30 # 5-20, Montería</b></p></div>
+            <div><i data-ico="etiqueta"></i><p><small>Valor de referencia</small><b>$45.000 · pago en la óptica</b></p></div>
+          </div>
+          <div class="alerta alerta-alerta"><i data-ico="info"></i><span>Puedes reprogramar o cancelar hasta <b>2 horas antes</b> desde “Mis citas”.</span></div>
+          <div class="navegacion-pasos"><button class="btn btn-terciario" data-ir-paso="3"><i data-ico="flecha_izq"></i>Atrás</button><a class="btn btn-primario btn-lg" href="confirmacion.html"><i data-ico="check"></i>Confirmar cita</a></div>
+        </section>
+      </div>
+
+      <aside class="tarjeta resumen" aria-label="Resumen de la cita">
+        <h2 class="h4">Resumen</h2>
+        <dl>
+          <div><dt>Servicio</dt><dd>Examen visual completo</dd></div>
+          <div><dt>Profesional</dt><dd>Laura Méndez</dd></div>
+          <div><dt>Fecha y hora</dt><dd>Mar 10 nov · 9:00 a. m.</dd></div>
+          <div><dt>Duración</dt><dd>30 minutos</dd></div>
+        </dl>
+        <div style="border-top:1px solid var(--linea);padding-top:16px;display:flex;justify-content:space-between"><span class="sec">Valor de referencia</span><b class="precio" style="font-size:1.125rem">$45.000</b></div>
+        <p class="leyenda" style="margin-top:12px">El pago se realiza en la óptica. No se cobra por agendar.</p>
+      </aside>
+    </div>
+  </main>
+  <script>
+    // Calendario de noviembre de 2026 (empieza en domingo). Festivos: 2 y 16. Días llenos: 5 y 13.
+    const dias = document.getElementById('dias');
+    let html = '<button class="vacio" tabindex="-1"></button>'.repeat(6);
+    for (let d = 1; d <= 30; d++) {
+      const dom = (d + 5) % 7 === 6, sinCupo = dom || [1, 2, 5, 13, 16].includes(d);
+      html += `<button class="${sinCupo ? 'sin-cupo' : ''}${d === 10 ? ' elegido' : ''}" ${sinCupo ? 'aria-disabled="true"' : ''} aria-label="${d} de noviembre${sinCupo ? ', sin horarios' : ''}">${d}</button>`;
+    }
+    dias.insertAdjacentHTML('beforeend', html);
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>

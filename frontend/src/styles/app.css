@@ -1,0 +1,20 @@
+/* Ajustes de la app React sobre estilos.css (la maquetacion de la Actividad 2) */
+.menu-movil-abierto .menu { display: flex !important; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column;
+  background: var(--superficie); border-bottom: 1px solid var(--linea); padding: var(--e3) var(--e4); box-shadow: var(--sombra); z-index: 40; }
+.encabezado { position: relative; }
+.cargando { display: flex; gap: var(--e2); align-items: center; color: var(--texto-sec); padding: var(--e5) 0; }
+.cargando::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--primario-claro); border-top-color: var(--primario); animation: girar .8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.vacio-estado { text-align: center; padding: var(--e6) var(--e4); color: var(--texto-sec); }
+.opcion.deshabilitada { opacity: .55; cursor: not-allowed; }
+.hora:disabled { border-color: var(--linea); color: var(--deshabilitado); cursor: not-allowed; }
+.calendario .dias button.hoy { box-shadow: inset 0 0 0 2px var(--primario); }
+.banner-demo { background: var(--acento); color: var(--acento-texto); text-align: center; font-size: .8125rem; padding: 6px var(--e4); font-weight: 500; }
+.btn-enlace { background: none; border: 0; color: var(--primario); font: inherit; cursor: pointer; text-decoration: underline; padding: 0; }
+.velo.abierto { animation: aparecer .12s ease-out; }
+@keyframes aparecer { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .velo.abierto, .cargando::before { animation: none; } }
+.pestanas button { padding: 10px 14px; text-decoration: none; color: var(--texto-sec); font-weight: 500; border-bottom: 2px solid transparent; }
+.pestanas button.activo { color: var(--primario-oscuro); border-bottom-color: var(--primario); font-weight: 600; }
+.solo-movil { display: none; }
+@media (max-width: 900px) { .solo-movil { display: block; } }

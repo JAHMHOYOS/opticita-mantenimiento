@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informe de citas | OptiCita</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="panel">
+  <aside class="barra-lateral" aria-label="Menú del panel">
+    <a class="logo" href="admin-panel.html"><span class="marca"><i data-ico="ojo"></i></span>OptiCita</a>
+    <span class="grupo">Operación</span>
+    <a href="admin-panel.html"><i data-ico="inicio"></i>Panel principal</a>
+    <a href="admin-agenda.html"><i data-ico="calendario"></i>Agenda</a>
+    <span class="grupo">Gestión</span>
+    <a href="admin-servicios.html"><i data-ico="etiqueta"></i>Servicios y promociones</a>
+    <a href="admin-profesionales.html"><i data-ico="usuarios"></i>Profesionales y horarios</a>
+    <a href="#"><i data-ico="gafas"></i>Monturas</a>
+    <span class="grupo">Análisis</span>
+    <a href="admin-informe.html" class="activo" aria-current="page"><i data-ico="grafico"></i>Informe de citas</a>
+    <a href="index.html" target="_blank"><i data-ico="ojo_ver"></i>Ver vitrina pública</a>
+    <div class="usuario"><span class="avatar avatar-sm a4">MV</span><div>Marta Villadiego<small>Administradora</small></div><a href="login.html" class="btn-icono" style="margin-left:auto;color:#CCFBF1" aria-label="Cerrar sesión"><i data-ico="salir"></i></a></div>
+  </aside>
+  <main class="principal">
+    <div class="barra-superior">
+      <div><p class="migas">Análisis › Informe de citas</p><h1>Informe de citas e inasistencias</h1></div>
+      <div class="acciones"><button class="btn btn-secundario"><i data-ico="descargar"></i>Exportar Excel</button><button class="btn btn-secundario"><i data-ico="descargar"></i>Exportar PDF</button></div>
+    </div>
+    <div class="filtros" style="margin-bottom:24px">
+      <div class="campo" style="margin:0"><label for="pe">Periodo</label><select id="pe" class="entrada"><option>Octubre de 2026</option></select></div>
+      <div class="campo" style="margin:0"><label for="pr">Profesional</label><select id="pr" class="entrada"><option>Todos</option></select></div>
+      <div class="campo" style="margin:0"><label for="se">Servicio</label><select id="se" class="entrada"><option>Todos</option></select></div>
+      <button class="btn btn-primario" style="align-self:flex-end;height:40px">Aplicar filtros</button>
+    </div>
+    <section class="kpis">
+      <div class="tarjeta kpi"><span class="icono i-teal"><i data-ico="calendario"></i></span><div><div class="valor">212</div><div class="nombre">Citas agendadas</div><div class="tendencia" style="color:var(--exito)">▲ 18 % vs. septiembre</div></div></div>
+      <div class="tarjeta kpi"><span class="icono i-verde"><i data-ico="circulo_check"></i></span><div><div class="valor">183</div><div class="nombre">Atendidas</div><div class="tendencia sec">86 % del total</div></div></div>
+      <div class="tarjeta kpi"><span class="icono i-rojo"><i data-ico="circulo_x"></i></span><div><div class="valor">17</div><div class="nombre">No asistieron</div><div class="tendencia" style="color:var(--exito)">8 % · antes 20 %</div></div></div>
+      <div class="tarjeta kpi"><span class="icono i-azul"><i data-ico="repetir"></i></span><div><div class="valor">12</div><div class="nombre">Canceladas a tiempo</div><div class="tendencia sec">Horarios reutilizados: 9</div></div></div>
+    </section>
+    <div class="dos-columnas" style="grid-template-columns:1.4fr 1fr">
+      <section class="tarjeta">
+        <div class="tarjeta-titulo"><h2 class="h4">Atendidas e inasistencias por semana</h2><div class="leyenda-graf"><span><i style="background:var(--primario)"></i>Atendidas</span><span><i style="background:#F87171"></i>No asistió</span></div></div>
+        <div class="grafico" role="img" aria-label="Semana 1: 41 atendidas y 7 inasistencias; semana 2: 44 y 5; semana 3: 47 y 3; semana 4: 51 y 2">
+          <div class="grupo-barras"><div class="barra b-at" style="height:80%"><span>41</span></div><div class="barra b-no" style="height:14%"><span>7</span></div></div>
+          <div class="grupo-barras"><div class="barra b-at" style="height:86%"><span>44</span></div><div class="barra b-no" style="height:10%"><span>5</span></div></div>
+          <div class="grupo-barras"><div class="barra b-at" style="height:92%"><span>47</span></div><div class="barra b-no" style="height:6%"><span>3</span></div></div>
+          <div class="grupo-barras"><div class="barra b-at" style="height:100%"><span>51</span></div><div class="barra b-no" style="height:4%"><span>2</span></div></div>
+        </div>
+        <div class="ejes"><span>1 al 7 oct</span><span>8 al 14 oct</span><span>15 al 21 oct</span><span>22 al 31 oct</span></div>
+      </section>
+      <section class="tarjeta">
+        <h2 class="h4" style="margin-bottom:12px">Origen de las citas</h2>
+        <div style="display:grid;gap:14px">
+          <div><div style="display:flex;justify-content:space-between" class="texto-sm"><span>Agendadas en línea</span><b>71 %</b></div><div class="barra-h"><span style="width:71%"></span></div></div>
+          <div><div style="display:flex;justify-content:space-between" class="texto-sm"><span>Registradas por teléfono</span><b>24 %</b></div><div class="barra-h"><span style="width:24%"></span></div></div>
+          <div><div style="display:flex;justify-content:space-between" class="texto-sm"><span>Presenciales</span><b>5 %</b></div><div class="barra-h"><span style="width:5%"></span></div></div>
+        </div>
+        <p class="leyenda" style="margin-top:16px">El 38 % de las citas en línea se agendó fuera del horario de atención.</p>
+      </section>
+    </div>
+    <section class="tarjeta" style="padding:0;overflow:hidden;margin-top:24px">
+      <div style="padding:20px 24px 8px"><h2 class="h4">Detalle por servicio</h2></div>
+      <table class="tabla">
+        <thead><tr><th>Servicio</th><th>Agendadas</th><th>Atendidas</th><th>No asistió</th><th>Canceladas</th><th>% inasistencia</th></tr></thead>
+        <tbody>
+          <tr><td><b>Examen visual completo</b></td><td>124</td><td>108</td><td>9</td><td>7</td><td><span class="chip chip-atendida">7 %</span></td></tr>
+          <tr><td><b>Control de fórmula</b></td><td>46</td><td>38</td><td>5</td><td>3</td><td><span class="chip chip-pendiente">11 %</span></td></tr>
+          <tr><td><b>Adaptación de lentes de contacto</b></td><td>24</td><td>21</td><td>2</td><td>1</td><td><span class="chip chip-atendida">8 %</span></td></tr>
+          <tr><td><b>Optometría infantil</b></td><td>18</td><td>16</td><td>1</td><td>1</td><td><span class="chip chip-atendida">6 %</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

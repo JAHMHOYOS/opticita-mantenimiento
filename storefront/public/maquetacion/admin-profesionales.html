@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profesionales y horarios | OptiCita</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="panel">
+  <aside class="barra-lateral" aria-label="Menú del panel">
+    <a class="logo" href="admin-panel.html"><span class="marca"><i data-ico="ojo"></i></span>OptiCita</a>
+    <span class="grupo">Operación</span>
+    <a href="admin-panel.html"><i data-ico="inicio"></i>Panel principal</a>
+    <a href="admin-agenda.html"><i data-ico="calendario"></i>Agenda</a>
+    <span class="grupo">Gestión</span>
+    <a href="admin-servicios.html"><i data-ico="etiqueta"></i>Servicios y promociones</a>
+    <a href="admin-profesionales.html" class="activo" aria-current="page"><i data-ico="usuarios"></i>Profesionales y horarios</a>
+    <a href="#"><i data-ico="gafas"></i>Monturas</a>
+    <span class="grupo">Análisis</span>
+    <a href="admin-informe.html"><i data-ico="grafico"></i>Informe de citas</a>
+    <a href="index.html" target="_blank"><i data-ico="ojo_ver"></i>Ver vitrina pública</a>
+    <div class="usuario"><span class="avatar avatar-sm a4">MV</span><div>Marta Villadiego<small>Administradora</small></div><a href="login.html" class="btn-icono" style="margin-left:auto;color:#CCFBF1" aria-label="Cerrar sesión"><i data-ico="salir"></i></a></div>
+  </aside>
+  <main class="principal">
+    <div class="barra-superior">
+      <div><p class="migas">Gestión › Profesionales y horarios</p><h1>Profesionales y horarios</h1><p>Solo se ofrecen a los pacientes las horas que configures aquí.</p></div>
+      <button class="btn btn-primario"><i data-ico="mas"></i>Nuevo profesional</button>
+    </div>
+    <div style="display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start">
+      <section class="tarjeta" style="padding:12px">
+        <div class="opcion elegida" style="margin-bottom:8px"><span class="avatar avatar-sm">LM</span><div><b>Laura Méndez</b><div class="texto-sm sec">Optómetra · 3 servicios</div></div></div>
+        <div class="opcion" style="margin-bottom:8px"><span class="avatar avatar-sm a2">CR</span><div><b>Carlos Ruiz</b><div class="texto-sm sec">Optómetra · 3 servicios</div></div></div>
+        <div class="opcion" style="margin-bottom:0"><span class="avatar avatar-sm a3">VP</span><div><b>Valentina Pérez</b><div class="texto-sm sec">Optómetra · 1 servicio</div></div></div>
+      </section>
+      <div style="display:grid;gap:24px">
+        <section class="tarjeta">
+          <div class="tarjeta-titulo"><h2 class="h4">Horario semanal de Laura Méndez</h2><span class="chip chip-atendida">Activa</span></div>
+          <div class="horario-fila sec texto-sm" style="font-weight:600"><span>Día</span><span>Atiende</span><span>Desde</span><span>Hasta</span></div>
+          <div class="horario-fila"><b>Lunes</b><span class="interruptor activo"></span><select class="entrada"><option>8:00 a. m.</option></select><select class="entrada"><option>12:00 m.</option></select></div>
+          <div class="horario-fila"><b>Martes</b><span class="interruptor activo"></span><select class="entrada"><option>8:00 a. m.</option></select><select class="entrada"><option>12:00 m.</option></select></div>
+          <div class="horario-fila"><b>Miércoles</b><span class="interruptor activo"></span><select class="entrada"><option>8:00 a. m.</option></select><select class="entrada"><option>12:00 m.</option></select></div>
+          <div class="horario-fila"><b>Jueves</b><span class="interruptor activo"></span><select class="entrada"><option>8:00 a. m.</option></select><select class="entrada"><option>12:00 m.</option></select></div>
+          <div class="horario-fila"><b>Viernes</b><span class="interruptor activo"></span><select class="entrada"><option>8:00 a. m.</option></select><select class="entrada"><option>12:00 m.</option></select></div>
+          <div class="horario-fila"><b>Sábado</b><span class="interruptor"></span><select class="entrada" disabled><option>—</option></select><select class="entrada" disabled><option>—</option></select></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn btn-primario"><i data-ico="check"></i>Guardar horario</button></div>
+        </section>
+        <section class="tarjeta">
+          <div class="tarjeta-titulo"><h2 class="h4">Bloqueos (vacaciones, festivos, permisos)</h2><button class="btn btn-secundario btn-sm"><i data-ico="bloqueo"></i>Agregar bloqueo</button></div>
+          <ul class="mini-lista">
+            <li><i data-ico="bloqueo" style="color:var(--alerta)"></i><div>Festivo: Independencia de Cartagena<small>Lunes 16 de noviembre de 2026 · todo el día</small></div><button class="btn btn-terciario btn-sm" style="margin-left:auto">Quitar</button></li>
+            <li><i data-ico="bloqueo" style="color:var(--alerta)"></i><div>Capacitación<small>Jueves 12 de noviembre · 10:30 a. m. a 12:00 m.</small></div><button class="btn btn-terciario btn-sm" style="margin-left:auto">Quitar</button></li>
+            <li><i data-ico="bloqueo" style="color:var(--alerta)"></i><div>Vacaciones<small>21 de diciembre de 2026 al 4 de enero de 2027</small></div><button class="btn btn-terciario btn-sm" style="margin-left:auto">Quitar</button></li>
+          </ul>
+          <div class="alerta alerta-alerta texto-sm" style="margin-top:12px"><i data-ico="alerta"></i><span>Si un bloqueo cruza con citas ya agendadas, el sistema te pedirá reprogramarlas antes de guardarlo.</span></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

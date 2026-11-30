@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingresar | OptiCita</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla-auth">
+    <aside class="auth-lateral">
+      <a class="logo" href="index.html"><span class="marca"><i data-ico="ojo"></i></span>Sinú Visión</a>
+      <div>
+        <h2>Tu salud visual, sin filas ni llamadas</h2>
+        <ul>
+          <li><i data-ico="calendario"></i>Agenda, reprograma o cancela en segundos</li>
+          <li><i data-ico="campana"></i>Recibe un recordatorio un día antes</li>
+          <li><i data-ico="escudo"></i>Tus datos protegidos según la Ley 1581 de 2012</li>
+        </ul>
+      </div>
+      <p class="texto-sm">¿Necesitas ayuda? Escríbenos por WhatsApp al 300 000 0000.</p>
+    </aside>
+
+    <section class="auth-form">
+      <div class="caja">
+        <a class="btn btn-terciario" href="index.html" style="margin-left:-12px;margin-bottom:24px"><i data-ico="flecha_izq"></i>Volver a la vitrina</a>
+        <h1>Ingresar</h1>
+        <p class="intro">Usa el correo y la contraseña con los que te registraste.</p>
+
+        <div class="alerta alerta-error" role="alert" id="error-login" style="display:none;margin-bottom:16px"><i data-ico="circulo_x"></i><span>Correo o contraseña incorrectos. Te quedan 4 intentos.</span></div>
+
+        <form onsubmit="ingresar(event)" novalidate>
+          <div class="campo solo-v1">
+            <label for="rol">Ingresar como</label>
+            <select id="rol" class="entrada"><option>Seleccione su rol…</option><option>Paciente</option><option>Profesional</option><option>Administrador</option></select>
+          </div>
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" class="entrada" type="email" autocomplete="email" placeholder="nombre@correo.com" value="andrea.gomez@correo.com">
+          </div>
+          <div class="campo">
+            <label for="clave">Contraseña</label>
+            <div class="con-icono">
+              <input id="clave" class="entrada" type="password" autocomplete="current-password" value="Andrea2026*">
+              <button type="button" class="btn-icono" data-ver-clave aria-label="Mostrar contraseña"><i data-ico="ojo_ver"></i></button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 24px">
+            <label class="check"><input type="checkbox" checked>Recordarme</label>
+            <a href="#" class="texto-sm">¿Olvidaste tu contraseña?</a>
+          </div>
+          <button class="btn btn-primario btn-lg btn-bloque" type="submit">Ingresar</button>
+        </form>
+        <div class="separador">¿Primera vez en OptiCita?</div>
+        <a class="btn btn-secundario btn-lg btn-bloque" href="registro.html">Crear una cuenta</a>
+        <p class="leyenda" style="margin-top:24px;text-align:center">El sistema reconoce automáticamente si eres paciente, profesional o administrador.</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>

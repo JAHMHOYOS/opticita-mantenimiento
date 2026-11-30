@@ -1,0 +1,40 @@
+/* Panel: complementos de estilos.css */
+.panel-movil { display: none; }
+@media (max-width: 900px) {
+  .panel-movil { display: flex; align-items: center; justify-content: space-between; padding: var(--e3) var(--e4); background: #0B3B37; color: #fff; }
+  .panel-movil .logo { color: #fff; }
+  .barra-lateral.abierta { display: flex; position: fixed; inset: 0 30% 0 0; z-index: 60; overflow: auto; }
+  .tabla-scroll { overflow-x: auto; }
+}
+.tabla-scroll .tabla { min-width: 720px; }
+.acciones-fila { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.grupo-check { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.interruptor { cursor: pointer; border: 0; }
+.semana .celda-evento { display: grid; gap: 4px; align-content: start; }
+.semana .evento { cursor: pointer; text-align: left; font: inherit; font-size: .75rem; width: 100%; }
+.semana .ev-pend { background: var(--alerta-fondo); border-color: var(--alerta); color: #78350F; }
+.semana .ev-can { background: #F3F4F6; border-color: #9CA3AF; color: #4B5563; text-decoration: line-through; }
+.semana-scroll { overflow-x: auto; }
+.semana-scroll .semana { min-width: 820px; }
+
+/* Grafico del informe: verde azulado = atendidas, ambar = no asistio (pareja validada para daltonismo) */
+.graf { position: relative; }
+.graf .barras { display: flex; align-items: flex-end; gap: 24px; height: 220px; padding: 24px 8px 0; border-bottom: 1px solid var(--borde);
+  background-image: linear-gradient(var(--linea) 1px, transparent 1px); background-size: 100% 25%; }
+.graf .grupo { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 2px; height: 100%; cursor: default; }
+.graf .grupo:hover .b, .graf .grupo:focus-visible .b { filter: brightness(.92); }
+.graf .b { width: min(28px, 40%); border-radius: 4px 4px 0 0; min-height: 2px; }
+.graf .b-at { background: #0D9488; } .graf .b-no { background: #D97706; }
+.graf .ejes { display: flex; gap: 24px; padding: 8px 8px 0; }
+.graf .ejes span { flex: 1; text-align: center; font-size: .75rem; color: var(--texto-sec); }
+.graf .tip { position: absolute; top: 0; transform: translateX(-50%); background: var(--texto); color: #fff; border-radius: 8px; padding: 8px 10px;
+  font-size: .8125rem; pointer-events: none; white-space: nowrap; box-shadow: var(--sombra); z-index: 5; }
+.graf .tip i, .leyenda-graf i.c-at, .leyenda-graf i.c-no { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.c-at { background: #0D9488; } .c-no { background: #D97706; }
+.barra-h span.c-at { background: #0D9488; }
+.rejilla-profesionales { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 900px) { .rejilla-profesionales { grid-template-columns: 1fr; } }
+.leyenda-graf span { white-space: nowrap; }
+/* Las tablas anchas se desplazan dentro de su tarjeta en lugar de ensanchar la pagina */
+.dos-columnas > * { min-width: 0; }
+@media (max-width: 900px) { .panel { grid-template-columns: minmax(0, 1fr); } }

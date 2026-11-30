@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta | OptiCita</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pantalla-auth">
+    <aside class="auth-lateral">
+      <a class="logo" href="index.html"><span class="marca"><i data-ico="ojo"></i></span>Sinú Visión</a>
+      <div>
+        <h2>Crea tu cuenta en un minuto</h2>
+        <ul>
+          <li><i data-ico="check"></i>Consulta los horarios libres en tiempo real</li>
+          <li><i data-ico="check"></i>Guarda tus citas y tu historial de visitas</li>
+          <li><i data-ico="check"></i>Recibe la confirmación en tu correo</li>
+        </ul>
+      </div>
+      <p class="texto-sm">Solo pedimos los datos necesarios para tu atención.</p>
+    </aside>
+
+    <section class="auth-form">
+      <div class="caja" style="max-width:520px">
+        <h1>Crear cuenta</h1>
+        <p class="intro">¿Ya tienes cuenta? <a href="login.html">Ingresa aquí</a></p>
+        <form action="agendar.html" novalidate>
+          <div class="campo"><label for="nombre">Nombre completo</label><input id="nombre" class="entrada" autocomplete="name" value="Andrea Gómez Ríos"></div>
+          <div class="fila-campos">
+            <div class="campo"><label for="doc">Documento de identidad</label><input id="doc" class="entrada" inputmode="numeric" value="1067 123 456"></div>
+            <div class="campo"><label for="cel">Celular</label><input id="cel" class="entrada" type="tel" autocomplete="tel" value="300 123 4567"><span class="ayuda">Para avisarte por WhatsApp</span></div>
+          </div>
+          <div class="campo con-error">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" class="entrada" type="email" value="andrea.gomez@correo" aria-invalid="true" aria-describedby="err-correo">
+            <span class="msj-error" id="err-correo"><i data-ico="alerta"></i>Escribe un correo válido, por ejemplo nombre@correo.com</span>
+          </div>
+          <div class="campo">
+            <label for="clave">Contraseña</label>
+            <div class="con-icono"><input id="clave" class="entrada foco" type="password" value="Andrea20" aria-describedby="reglas"><button type="button" class="btn-icono" data-ver-clave aria-label="Mostrar contraseña"><i data-ico="ojo_ver"></i></button></div>
+            <ul class="reglas solo-v2" id="reglas" aria-live="polite">
+              <li class="ok"><i data-ico="circulo_check"></i>Mínimo 8 caracteres</li>
+              <li class="ok"><i data-ico="circulo_check"></i>Una letra mayúscula</li>
+              <li class="ok"><i data-ico="circulo_check"></i>Un número</li>
+              <li><i data-ico="info"></i>Un símbolo (* ! # $)</li>
+            </ul>
+          </div>
+          <label class="check" style="margin:8px 0 12px"><input type="checkbox" checked><span>Autorizo el tratamiento de mis datos personales y de salud según la <a href="#">política de datos</a> (Ley 1581 de 2012).</span></label>
+          <label class="check" style="margin-bottom:24px"><input type="checkbox"><span>Quiero recibir promociones por correo (opcional).</span></label>
+          <button class="btn btn-primario btn-lg btn-bloque" type="submit">Crear mi cuenta</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>

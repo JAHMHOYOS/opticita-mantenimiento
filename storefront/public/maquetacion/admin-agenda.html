@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda semanal | OptiCita</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="panel">
+  <aside class="barra-lateral" aria-label="Menú del panel">
+    <a class="logo" href="admin-panel.html"><span class="marca"><i data-ico="ojo"></i></span>OptiCita</a>
+    <span class="grupo">Operación</span>
+    <a href="admin-panel.html"><i data-ico="inicio"></i>Panel principal</a>
+    <a href="admin-agenda.html" class="activo" aria-current="page"><i data-ico="calendario"></i>Agenda</a>
+    <span class="grupo">Gestión</span>
+    <a href="admin-servicios.html"><i data-ico="etiqueta"></i>Servicios y promociones</a>
+    <a href="admin-profesionales.html"><i data-ico="usuarios"></i>Profesionales y horarios</a>
+    <a href="#"><i data-ico="gafas"></i>Monturas</a>
+    <span class="grupo">Análisis</span>
+    <a href="admin-informe.html"><i data-ico="grafico"></i>Informe de citas</a>
+    <a href="index.html" target="_blank"><i data-ico="ojo_ver"></i>Ver vitrina pública</a>
+    <div class="usuario"><span class="avatar avatar-sm a4">MV</span><div>Marta Villadiego<small>Administradora</small></div><a href="login.html" class="btn-icono" style="margin-left:auto;color:#CCFBF1" aria-label="Cerrar sesión"><i data-ico="salir"></i></a></div>
+  </aside>
+  <main class="principal">
+    <div class="barra-superior">
+      <div><p class="migas">Operación › Agenda</p><h1>Agenda semanal</h1></div>
+      <div class="acciones"><a class="btn btn-primario" href="admin-panel.html#modal-nueva"><i data-ico="telefono"></i>Registrar cita telefónica</a></div>
+    </div>
+    <div class="tarjeta-titulo">
+      <div class="filtros">
+        <button class="btn-icono" aria-label="Semana anterior"><i data-ico="chev_izq"></i></button><b>9 al 14 de noviembre de 2026</b><button class="btn-icono" aria-label="Semana siguiente"><i data-ico="chev_der"></i></button>
+        <button class="btn btn-secundario btn-sm">Hoy</button>
+      </div>
+      <div class="filtros">
+        <select class="entrada" aria-label="Profesional"><option>Laura Méndez</option><option>Carlos Ruiz</option><option>Todos</option></select>
+        <div class="segmentado" style="grid-template-columns:repeat(2,1fr);width:180px"><button>Día</button><button class="elegido">Semana</button></div>
+      </div>
+    </div>
+    <div class="semana" id="semana"></div>
+    <div class="leyenda-graf" style="margin-top:12px">
+      <span><i style="background:var(--info)"></i>Confirmada</span><span><i style="background:var(--exito)"></i>Atendida</span><span><i style="background:var(--error)"></i>No asistió</span><span><i style="background:#9CA3AF"></i>Bloqueo</span><span><i style="background:#fff;border:1px solid var(--borde)"></i>Hora libre</span>
+    </div>
+  </main>
+</div>
+<script>
+  const dias = [['Lun', 9, 'hoy'], ['Mar', 10], ['Mié', 11], ['Jue', 12], ['Vie', 13], ['Sáb', 14]];
+  const horas = ['8:00 a. m.', '8:30 a. m.', '9:00 a. m.', '9:30 a. m.', '10:00 a. m.', '10:30 a. m.', '11:00 a. m.', '11:30 a. m.'];
+  const ev = { // [día][hora] = [clase, nombre, detalle]
+    '0-0': ['ev-at', 'Jorge Petro', 'Examen visual'], '0-1': ['ev-no', 'Luz M. Díaz', 'Control fórmula'], '0-2': ['ev-conf', 'Samuel Hoyos', 'Examen visual'],
+    '0-3': ['ev-conf', 'Mario Lugo', 'Examen visual'],
+    '1-2': ['ev-conf', 'Andrea Gómez', 'Examen visual'], '1-4': ['ev-conf', 'Luis A. Berrío', 'Tel. · Examen'], '1-5': ['ev-conf', 'Ana Lozano', 'Control fórmula'],
+    '2-0': ['ev-conf', 'Pedro Arrieta', 'Examen visual'], '2-1': ['ev-conf', 'María Doria', 'Examen visual'], '2-6': ['ev-conf', 'José Ramos', 'Tel. · Control'],
+    '3-3': ['ev-conf', 'Elena Cogollo', 'Examen visual'], '4-0': ['ev-conf', 'Daniela Paternina', 'Examen visual'], '4-1': ['ev-conf', 'Hernán Lora', 'Control fórmula'],
+    '4-2': ['ev-conf', 'Sofía Banda', 'Examen visual'], '4-3': ['ev-conf', 'Iván Montes', 'Examen visual'], '4-4': ['ev-conf', 'Rosa Pineda', 'Tel. · Examen'],
+    '4-5': ['ev-conf', 'Tomás Garcés', 'Examen visual'], '4-6': ['ev-conf', 'Karen Vidal', 'Examen visual'], '4-7': ['ev-conf', 'Óscar Salgado', 'Control fórmula'],
+  };
+  let html = '<div class="cab-dia"></div>' + dias.map(([n, d, c]) => `<div class="cab-dia ${c || ''}">${n}<b>${d}</b></div>`).join('');
+  horas.forEach((h, j) => {
+    html += `<div class="h">${h}</div>`;
+    dias.forEach((_, i) => {
+      if (i === 5 && j >= 6) { html += '<div><div class="evento ev-bloq">Cerrado<small>Sáb. hasta 11 a. m.</small></div></div>'; return; }
+      if (i === 3 && j >= 5) { html += '<div><div class="evento ev-bloq">Bloqueo<small>Capacitación</small></div></div>'; return; }
+      const e = ev[i + '-' + j];
+      html += e ? `<div><div class="evento ${e[0]}">${e[1]}<small>${e[2]}</small></div></div>` : '<div></div>';
+    });
+  });
+  document.getElementById('semana').innerHTML = html;
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>
