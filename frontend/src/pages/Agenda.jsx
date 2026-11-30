@@ -5,7 +5,7 @@ import Icono from '../components/Icono';
 import Modal from '../components/Modal';
 import AccionesCita from '../components/AccionesCita';
 import ModalCitaTelefonica from '../components/ModalCitaTelefonica';
-import { ESTADOS, ORIGENES, fechaLarga, hoyISO, sumarDias, hora12, celular, mayus } from '../lib/formato';
+import { ESTADOS, ORIGENES, fechaLarga, hoyISO, sumarDias, hora12, celular, mayus, normalizar } from '../lib/formato';
 
 const FILAS = Array.from({ length: 20 }, (_, i) => `${String(8 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`);
 const CLASE = { confirmada: 'ev-conf', por_confirmar: 'ev-pend', atendida: 'ev-at', no_asistio: 'ev-no', cancelada: 'ev-can' };
@@ -21,6 +21,7 @@ export default function Agenda() {
   const [profesionales, setProfesionales] = useState([]);
   const [citas, setCitas] = useState(null);
   const [verCanceladas, setVerCanceladas] = useState(false);
+  const [busqueda, setBusqueda] = useState('');
   const [detalle, setDetalle] = useState(null);
   const [nueva, setNueva] = useState(false);
   const [error, setError] = useState('');
@@ -34,7 +35,9 @@ export default function Agenda() {
   useEffect(cargar, [cargar]);
   useEffect(() => { api.get('/professionals/all').then(({ data }) => setProfesionales(data)).catch(() => {}); }, []);
 
-  const visibles = (citas || []).filter((c) => verCanceladas || c.status !== 'cancelada');
+  const texto = normalizar(busqueda);
+  const coincide = (c) => !texto || normalizar(c.patientName).includes(texto) || normalizar(c.code).includes(texto);
+  const visibles = (citas || []).filter((c) => (verCanceladas || c.status !== 'cancelada') && coincide(c));
   const bloqueos = profesionales.filter((p) => !pro || String(p.id) === pro).flatMap((p) => p.blocks.map((b) => ({ ...b, profesional: p.fullName })));
   const enCelda = (dia, hora) => visibles.filter((c) => c.date === dia && c.start >= hora && c.start < sumar30(hora));
   const bloqueoEn = (dia, hora) => bloqueos.find((b) => b.date === dia && b.start <= hora && b.end > hora);
@@ -56,6 +59,7 @@ export default function Agenda() {
           <button className="btn btn-secundario btn-sm" onClick={() => setLunes(lunesDe(hoy))}>Hoy</button>
         </div>
         <div className="filtros">
+          <input type="search" className="entrada" aria-label="Buscar paciente o código" placeholder="Buscar paciente o código" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} />
           <label className="check texto-sm"><input type="checkbox" checked={verCanceladas} onChange={(e) => setVerCanceladas(e.target.checked)} />Ver canceladas</label>
           {isAdmin && (
             <select className="entrada" aria-label="Profesional" value={pro} onChange={(e) => setPro(e.target.value)}>
@@ -67,6 +71,9 @@ export default function Agenda() {
       </div>
 
       {!citas && !error && <p className="cargando">Cargando semana…</p>}
+      {citas && texto && !visibles.length && (
+        <div className="alerta alerta-alerta texto-sm" role="status" style={{ marginBottom: 12 }}><Icono n="alerta" /><span>No hay citas esta semana que coincidan con “{busqueda}”.</span></div>
+      )}
       {citas && (
         <div className="semana-scroll">
           <div className="semana" role="grid" aria-label="Agenda de la semana">

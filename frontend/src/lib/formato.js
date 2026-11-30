@@ -53,3 +53,6 @@ export const ORIGENES = { en_linea: 'En línea', telefono: 'Teléfono', presenci
 
 /** Primera letra en mayuscula: 'miércoles 11 de noviembre' -> 'Miércoles 11 de noviembre' */
 export const mayus = (t = '') => t.charAt(0).toUpperCase() + t.slice(1);
+
+/** HU-02: texto en minúsculas y sin tildes para comparar búsquedas */
+export const normalizar = (t = '') => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
